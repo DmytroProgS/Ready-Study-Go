@@ -97,11 +97,11 @@ export const calendarPacks = [
         "mit",
         [
           "mit",
-          "über",
+          "aus",
           "von",
-          "bei"
+          "zu"
         ],
-        "sich unterhalten mit + Dativ (співрозмовник)"
+        "mit den Nachbarn — із сусідами (Dativ, множина). über den Nachbarn — про сусіда (Akkusativ, однина). Про кількох сусідів — über die Nachbarn."
       ],
       [
         "Ich ärgere mich darüber.",

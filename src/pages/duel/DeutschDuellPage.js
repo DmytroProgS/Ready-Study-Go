@@ -137,7 +137,7 @@ export default function DeutschDuellPage() {
         {solo.answers[solo.index] === undefined ? <p>Wähle eine Antwort.</p> : <>
           <p className="duel-translation">{soloQuestion.uk}</p>
           <AnswerFeedback question={soloQuestion} isCorrect={solo.answers[solo.index] === soloQuestion.correct} />
-          <button onClick={soloNext}>{solo.index + 1 === duelQuestions.length ? 'Ergebnis ansehen →' : 'Weiter →'}</button>
+          <button className="duel-next" onClick={soloNext}>{solo.index + 1 === duelQuestions.length ? 'Ergebnis ansehen →' : 'Weiter →'}</button>
         </>}
       </> : <>
         <h2>🏆 Dein Ergebnis: {soloScore} / {duelQuestions.length}</h2>
@@ -200,7 +200,7 @@ export default function DeutschDuellPage() {
             <AnswerFeedback question={question} isCorrect={myAnswer === question.correct} />
             {bothAnswered ? <>
               <p>{uids.map(uid => room.players[uid] + ': ' + (room.answers[uid] === question.correct ? '✓' : '✗')).join(' · ')}</p>
-              <button disabled={busy || !!room.ready[user.uid]} onClick={() => act(() => markReady(code, user, room.index, duelQuestions.length))}>{room.ready[user.uid] ? 'Wir warten auf die zweite Person …' : 'Weiter →'}</button>
+              <button className="duel-next" disabled={busy || !!room.ready[user.uid]} onClick={() => act(() => markReady(code, user, room.index, duelQuestions.length))}>{room.ready[user.uid] ? 'Wir warten auf die zweite Person …' : 'Weiter →'}</button>
             </> : <p>Deine Antwort ist gespeichert. Sobald die zweite Person geantwortet hat, geht es weiter …</p>}
           </>}
         </>}

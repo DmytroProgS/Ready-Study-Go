@@ -9,7 +9,7 @@ export const extendedPrepositionDeck = {
     [
       'Він обмірковує пропозицію.',
       'Er denkt über das Angebot nach.',
-      'Він розмірковує над пропозицією, яку отримав від свого начальника.',
+      'Він розмірковує над пропозицією, яку він отримав від свого начальника.',
       'Er denkt über das Angebot nach, das er von seinem Chef bekommen hat.'
     ],
     [
@@ -21,26 +21,26 @@ export const extendedPrepositionDeck = {
     [
       'Викладач посилається на перевірену інформацію.',
       'Der Lehrer bezieht sich auf überprüfte Informationen.',
-      'Викладач посилається на перевірену інформацію, тому що його репутація для нього важлива.',
+      'Викладач посилається на перевірену інформацію, тому що йому його репутація важлива.',
       'Der Lehrer bezieht sich auf überprüfte Informationen, weil ihm seine Reputation wichtig ist.'
     ],
     [
       'Тобі варто було б вибачитися перед колегою.',
       'Du müsstest dich bei deinem Kollegen entschuldigen.',
-      'Тобі варто вибачитися перед своїм колегою, перш ніж починати з ним новий проєкт.',
+      'Тобі варто вибачитися перед своїм колегою, перш ніж ти з ним почнеш новий проєкт.',
       'Du müsstest dich bei deinem Kollegen entschuldigen, bevor du mit ihm ein neues Projekt anfängst.'
     ],
     [
       'Я вибачаюся за запізнення.',
       'Ich entschuldige mich für die Verspätung.',
-      'Я вибачаюся за запізнення. Я довго стояв у заторі на машині.',
+      'Я вибачаюся за запізнення. Я довго стояв у заторі.',
       'Ich entschuldige mich für die Verspätung. Ich habe lange im Stau gestanden / Ich stand lange im Stau.'
     ],
     [
       'Він страждає на погану пам’ять.',
       'Er leidet an einem schlechten Gedächtnis.',
-      'Він страждає на погану пам’ять, проте він дуже добре виконує свою роботу.',
-      'Er leidet an einem schlechten Gedächtnis, allerdings erledigt er seine Arbeit sehr gut.'
+      'Він страждає на погану пам’ять, проте він добре виконує свою роботу.',
+      'Er leidet an einem schlechten Gedächtnis, obwohl er an einem schlechten Gedächtnis leidet.'
     ],
     [
       'Я вважаю цю тему неприємною / незручною.',
@@ -63,8 +63,8 @@ export const extendedPrepositionDeck = {
     [
       'Він роками страждає на мігрень.',
       'Er leidet seit Jahren an Migräne.',
-      'Він уже багато років страждає від мігрені, але шукає хороший спосіб лікування.',
-      'Er leidet seit Jahren an Migräne, aber er sucht eine gute Behandlung.'
+      'Він уже багато років страждає від мігрені, але він шукає ефективний/дієвий метод лікування.',
+      'Er leidet seit Jahren an Migräne, aber er sucht nach einer wirksamen Behandlungsmethode.'
     ],
     [
       'Успіх залежить від команди.',
@@ -81,25 +81,25 @@ export const extendedPrepositionDeck = {
     [
       'Я вважаю цю статтю важливою.',
       'Ich halte diesen Artikel für wichtig.',
-      'Я вважаю цю статтю цікавою, тому що вона порушує важливу тему.',
+      'Я вважаю цю статтю цікавою, тому що вона порушує/піднімає важливу тему.',
       'Ich halte diesen Artikel für interessant, weil er ein wichtiges Thema anspricht.'
     ],
     [
-      'Сьогодні я займався підготовкою до уроку.',
-      'Ich habe mich heute mit der Vorbereitung auf den Unterricht beschäftigt.',
-      'Сьогодні я займався підготовкою до уроку. Я дотримувався теми.',
-      'Ich habe mich heute mit der Vorbereitung auf den Unterricht beschäftigt. Ich habe mich an das Thema gehalten.'
+      'На вихідних я інтенсивно займався німецькою граматикою.',
+      'Ich habe mich am Wochenende intensiv mit der deutschen Grammatik beschäftigt.',
+      'На вихідних я інтенсивно займався німецькою граматикою. Дотримуватися правил важливо.',
+      'Ich habe mich am Wochenende intensiv mit der deutschen Grammatik beschäftigt. Es ist wichtig, sich an die Regeln zu halten.'
     ],
     [
       'Я з нетерпінням чекаю на закінчення війни.',
       'Ich freue mich auf das Ende des Krieges.',
-      'Я з нетерпінням чекаю закінчення війни, тому що люди більше не можуть цього терпіти.',
+      'Я з нетерпінням чекаю закінчення війни, тому що люди більше не можуть цього витримувати / терпіти.',
       'Ich freue mich auf das Ende des Krieges, weil die Menschen das nicht mehr aushalten.'
     ],
     [
       'Ти можеш покластися на мене.',
       'Du kannst dich auf mich verlassen.',
-      'Ти можеш покластися на мене. Ти завжди можеш попросити мене про допомогу.',
+      'Ти можеш покластися на мене. Ти можеш завжди попросити моєї допомоги.',
       'Du kannst dich auf mich verlassen. Du kannst immer um meine Hilfe bitten.'
     ],
     [
@@ -111,7 +111,7 @@ export const extendedPrepositionDeck = {
     [
       'Стаття посилається на архівні джерела.',
       'Der Artikel bezieht sich auf Archivquellen.',
-      'Стаття посилається на архівні джерела, які є дуже надійними.',
+      'Стаття посилається на архівні джерела, які дуже надійні.',
       'Der Artikel bezieht sich auf Archivquellen, die sehr zuverlässig sind.'
     ],
     [
