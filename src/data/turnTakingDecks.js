@@ -4,6 +4,7 @@ import { substantiveDecks } from './substantiveDecks';
 import { additionalSubstantiveDecks } from './additionalSubstantiveDecks';
 import { calendarPacks } from './calendarPrepositionPacks';
 import { calendarTurnTakingNotes } from './calendarTurnTakingNotes';
+import { r001ExtendedPrepositionDeck } from './r001ExtendedPrepositionDeck';
 import { extendedPrepositionDeck } from './extendedPrepositionDeck';
 
 // Add future decks here. Each deck is shuffled every time it starts.
@@ -143,6 +144,7 @@ export const turnTakingDecks = [
   ...lassenDecks,
   ...substantiveDecks,
   ...additionalSubstantiveDecks,
+  r001ExtendedPrepositionDeck,
   extendedPrepositionDeck,
   ...calendarPacks.map(pack => ({
     id: pack.k.toLowerCase() + '-calendar',
