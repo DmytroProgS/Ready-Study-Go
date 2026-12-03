@@ -121,13 +121,13 @@ export default function DeutschDuellPage() {
     }
   };
 
-  return <main className="duel-page">
+  return <main className={soloQuestion || question ? 'duel-page duel-playing' : 'duel-page'}>
     <PageNavigation backTo={backTo} onBack={solo || code ? () => leave('selection') : undefined}
       onHome={() => leave('home')} disabled={busy}>
       {finished && <button type="button" onClick={returnToSelection}>Anderes Set wählen</button>}
     </PageNavigation>
     <h1>🎮 Deutsch Duell</h1>
-    <p>Fragensets · 2 oder 4 Antwortmöglichkeiten · ohne Zeitlimit · zwei Geräte</p>
+    <p className="duel-intro">Fragensets · 2 oder 4 Antwortmöglichkeiten · ohne Zeitlimit · zwei Geräte</p>
     {solo ? <section className="duel-panel">
       <p className="duel-pack-name">😢 Einzelspiel · {pack.title}</p>
       {soloQuestion ? <>

@@ -58,9 +58,27 @@
     overflow-wrap: anywhere;
   }
   .duel-next {
-    position: sticky;
-    bottom: calc(8px + env(safe-area-inset-bottom, 0px));
     min-height: 44px;
     box-shadow: 0 2px 8px #18376e33;
   }
+}
+
+@media (max-width: 560px) {
+  .duel-playing {
+    margin: 0 auto;
+    padding: 0 6px 8px;
+  }
+  .duel-playing > h1,
+  .duel-playing > .duel-intro {
+    display: none;
+  }
+  .duel-playing .page-navigation { padding: 4px; }
+  .duel-playing .duel-panel { margin: 4px auto; padding: 10px; }
+  .duel-playing .duel-pack-name { margin: 0 0 4px; }
+  .duel-playing .duel-progress,
+  .duel-playing .duel-players { margin: 6px 0; }
+  .duel-playing h2 { margin: 8px 0; }
+  .duel-playing .duel-options { margin: 8px 0; }
+  .duel-playing .duel-translation { margin: 6px 0; }
+  .duel-playing .duel-explanation { margin: 6px 0; padding: 8px; line-height: 1.4; }
 }
