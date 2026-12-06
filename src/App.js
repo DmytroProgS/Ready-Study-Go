@@ -67,7 +67,7 @@ function App() {
   return (
     <Router>
       <div className="App">
-        <WinterSnow interior />
+        <WinterSnow />
         <RouteNavigation />
         <Routes>
           <Route path="/" element={<HomePage />} />

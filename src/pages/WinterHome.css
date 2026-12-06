@@ -1,4 +1,4 @@
-.winter-home {
+.App:has(> .winter-sky) {
   isolation: isolate;
 }
 
@@ -49,19 +49,4 @@
 
 @media (prefers-reduced-motion: reduce) {
   .winter-flake { animation-play-state: paused; }
-}
-
-.winter-interior {
-  z-index: 1;
-  background: transparent;
-  opacity: .65;
-  mask-image: linear-gradient(to right, black, transparent 10%, transparent 90%, black);
-}
-
-.winter-interior .winter-flake:nth-child(odd) { left: 1% !important; }
-.winter-interior .winter-flake:nth-child(even) { left: 96% !important; }
-
-@media (max-width: 600px) {
-  .winter-interior .winter-flake:nth-child(even) { display: block; }
-  .winter-interior .winter-flake:nth-child(n+7) { display: none; }
 }

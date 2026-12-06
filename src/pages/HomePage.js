@@ -1,14 +1,12 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import './B2Page.css';
-import WinterSnow, { winterEnabled } from '../components/WinterSnow';
-import './WinterHome.css';
+import { winterEnabled } from '../components/WinterSnow';
 
 function HomePage() {
   const winter = winterEnabled();
   return (
     <div className={winter ? 'b2-page winter-home' : 'b2-page'}>
-      {winter && <WinterSnow />}
       <h1 className="b2-title">Ready Study Go!</h1>
 
       <h2 className="b2-section-title">Selbststudium</h2>

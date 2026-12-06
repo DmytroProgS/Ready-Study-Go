@@ -1,5 +1,5 @@
 import React from 'react';
-import { useLocation } from 'react-router-dom';
+import '../pages/WinterHome.css';
 
 // Stagger the flakes across the sky from the first frame.
 const snowflakes = Array.from({ length: 48 }, (_, index) => {
@@ -21,10 +21,7 @@ export function winterEnabled() {
   return previewWinter || (today >= new Date(2026, 11, 1) && today < new Date(2027, 0, 15));
 }
 
-export default function WinterSnow({ interior = false }) {
-  const { pathname } = useLocation();
-  if (!winterEnabled() || (interior && pathname === '/')) return null;
-  return <div className={interior ? 'winter-sky winter-interior' : 'winter-sky'} aria-hidden="true">
-    {interior ? snowflakes.slice(0, 14) : snowflakes}
-  </div>;
+export default function WinterSnow() {
+  if (!winterEnabled()) return null;
+  return <div className="winter-sky" aria-hidden="true">{snowflakes}</div>;
 }
