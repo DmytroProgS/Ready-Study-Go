@@ -1,5 +1,6 @@
 import React from 'react';
 import { HashRouter as Router, Routes, Route } from 'react-router-dom';
+import WinterSnow from './components/WinterSnow';
 import HomePage from './pages/HomePage';
 import ExercisePage from './pages/ExercisePage';
 import NotFoundPage from './pages/NotFoundPage';
@@ -66,6 +67,7 @@ function App() {
   return (
     <Router>
       <div className="App">
+        <WinterSnow interior />
         <RouteNavigation />
         <Routes>
           <Route path="/" element={<HomePage />} />
