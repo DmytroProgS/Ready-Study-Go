@@ -11,28 +11,24 @@
   background: linear-gradient(160deg, #97b8d2, #dfedf5 52%, #b2ceca);
 }
 
-.winter-sky::before,
-.winter-sky::after {
-  content: "";
+.winter-flake {
   position: absolute;
-  inset: -180px -36px 0;
-  background-image:
-    radial-gradient(circle at 18px 34px, white 3px, transparent 4px),
-    radial-gradient(circle at 96px 132px, #fff 1px, transparent 2px),
-    radial-gradient(circle at 145px 80px, white 3px, transparent 4px);
-  background-size: 180px 180px;
-  animation: winter-snowfall 9s linear infinite;
-}
-
-.winter-sky::after {
-  background-position: 64px 93px;
-  opacity: .6;
-  animation-duration: 15s;
+  top: -40px;
+  color: #fff;
+  line-height: 1;
+  text-shadow: 0 1px 3px #477899;
+  animation: winter-snowfall linear infinite;
 }
 
 @keyframes winter-snowfall {
-  from { transform: translate(-12px, 0); }
-  to { transform: translate(-12px, 180px); }
+  0% { transform: translate(0, 0) rotate(0deg); }
+  35% { transform: translate(18px, 35vh) rotate(35deg); }
+  70% { transform: translate(-10px, 70vh) rotate(75deg); }
+  100% { transform: translate(8px, calc(100vh + 50px)) rotate(110deg); }
+}
+
+@media (max-width: 600px) {
+  .winter-flake:nth-child(even) { display: none; }
 }
 
 .winter-home .b2-section-title::before {
@@ -52,5 +48,5 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .winter-sky::before, .winter-sky::after { animation: none; }
+  .winter-flake { animation-play-state: paused; }
 }
