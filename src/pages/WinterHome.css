@@ -31,7 +31,7 @@
   .winter-flake:nth-child(even) { display: none; }
 }
 
-.winter-home .b2-section-title::before {
+.App:has(> .winter-sky) :is(.b2-section-title, h1:not(.winter-home h1))::before {
   content: "";
   display: inline-block;
   vertical-align: -.1em;
