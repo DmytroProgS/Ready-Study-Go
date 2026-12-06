@@ -1,10 +1,14 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import './B2Page.css';
+import './WinterHome.css';
 
 function HomePage() {
+  const today = new Date();
+  const winter = today >= new Date(2026, 11, 1) && today < new Date(2027, 0, 15);
   return (
-    <div className="b2-page">
+    <div className={winter ? 'b2-page winter-home' : 'b2-page'}>
+      {winter && <div className="winter-sky" aria-hidden="true" />}
       <h1 className="b2-title">Ready Study Go!</h1>
 
       <h2 className="b2-section-title">Selbststudium</h2>
