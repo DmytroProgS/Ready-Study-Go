@@ -8,7 +8,7 @@
   z-index: -1;
   pointer-events: none;
   overflow: hidden;
-  background: linear-gradient(160deg, #dcecf6, #f8fbff 52%, #e4f1ed);
+  background: linear-gradient(160deg, #97b8d2, #dfedf5 52%, #b2ceca);
 }
 
 .winter-sky::before,
@@ -17,9 +17,9 @@
   position: absolute;
   inset: -180px -36px 0;
   background-image:
-    radial-gradient(circle at 18px 34px, white 2px, transparent 3px),
+    radial-gradient(circle at 18px 34px, white 3px, transparent 4px),
     radial-gradient(circle at 96px 132px, #fff 1px, transparent 2px),
-    radial-gradient(circle at 145px 80px, white 2px, transparent 3px);
+    radial-gradient(circle at 145px 80px, white 3px, transparent 4px);
   background-size: 180px 180px;
   animation: winter-snowfall 9s linear infinite;
 }

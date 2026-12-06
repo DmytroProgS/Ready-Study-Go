@@ -5,7 +5,8 @@ import './WinterHome.css';
 
 function HomePage() {
   const today = new Date();
-  const winter = today >= new Date(2026, 11, 1) && today < new Date(2027, 0, 15);
+  const previewWinter = new URLSearchParams(window.location.search).get('theme') === 'winter';
+  const winter = previewWinter || (today >= new Date(2026, 11, 1) && today < new Date(2027, 0, 15));
   return (
     <div className={winter ? 'b2-page winter-home' : 'b2-page'}>
       {winter && <div className="winter-sky" aria-hidden="true" />}
