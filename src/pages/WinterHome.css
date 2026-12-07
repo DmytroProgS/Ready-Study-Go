@@ -11,26 +11,6 @@
   background: linear-gradient(160deg, #97b8d2, #dfedf5 52%, #b2ceca);
 }
 
-.winter-flake {
-  position: absolute;
-  top: -40px;
-  color: #fff;
-  line-height: 1;
-  text-shadow: 0 1px 3px #477899;
-  animation: winter-snowfall linear infinite;
-}
-
-@keyframes winter-snowfall {
-  0% { transform: translate(0, 0) rotate(0deg); }
-  35% { transform: translate(18px, 35vh) rotate(35deg); }
-  70% { transform: translate(-10px, 70vh) rotate(75deg); }
-  100% { transform: translate(8px, calc(100vh + 50px)) rotate(110deg); }
-}
-
-@media (max-width: 600px) {
-  .winter-flake:nth-child(even) { display: none; }
-}
-
 .App:has(> .winter-sky) :is(.b2-section-title, h1:not(.winter-home h1))::before {
   content: "";
   display: inline-block;
@@ -45,8 +25,4 @@
     conic-gradient(from 158deg at 62% 5%, #c23545 0 42deg, transparent 43deg),
     linear-gradient(43deg, #9b2234 50%, transparent 51%) 77% 22% / 35% 36% no-repeat;
   filter: drop-shadow(0 1px 1px #59707988);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .winter-flake { animation-play-state: paused; }
 }
