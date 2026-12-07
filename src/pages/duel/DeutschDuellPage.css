@@ -82,3 +82,8 @@
   .duel-playing .duel-translation { margin: 6px 0; }
   .duel-playing .duel-explanation { margin: 6px 0; padding: 8px; line-height: 1.4; }
 }
+
+.duel-explanation > strong {
+  display: block;
+  margin-bottom: 4px;
+}

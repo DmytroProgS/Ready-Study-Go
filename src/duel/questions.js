@@ -1248,22 +1248,35 @@ duelPacks.push({
   ]
 });
 
-// Calendar Duel: 13 questions per pack, 4 choices, shuffled question order as usual.
-calendarPacks.forEach(pack => duelPacks.push({
-  id: 'pack-calendar-' + pack.r.toLowerCase(),
-  title: pack.r + ' ' + pack.name,
-  description: '13 Fragen · fehlende Präposition oder fehlendes Wort',
-  questions: pack.rows.map(([de, uk, gap, options, explanation], index) => {
-    const at = de.indexOf(gap);
-    if (at < 0) throw new Error('Missing gap token in ' + pack.r + ' #' + (index + 1));
-    const shift = index % options.length;
-    const rotated = options.slice(shift).concat(options.slice(0, shift));
-    return {
-      prompt: de.slice(0, at) + '___' + de.slice(at + gap.length),
-      options: rotated,
-      correct: rotated.indexOf(gap),
-      full: de, uk, explanation,
-      source: pack.name
-    };
-  })
-}));
+calendarPacks.forEach(pack => {
+  const rows = pack.r === 'R007' ? pack.rows.flatMap(row => {
+    if (row[0] !== 'Ich freue mich über das Geschenk.') return [row];
+    const options = ['an', 'für', 'über', 'auf'];
+    return [
+      ['Ich freue mich über das Geschenk, das ich gestern bekommen habe.',
+        'Я радію подарунку, який отримав учора.', 'über', options,
+        'sich freuen über + Akkusativ — радіти отриманому. Gestern bekommen — отримав учора.'],
+      ['Ich freue mich auf das Geschenk, das ich morgen bekommen werde.',
+        'Я з нетерпінням чекаю на подарунок, який отримаю завтра.', 'auf', options,
+        'sich freuen auf + Akkusativ — з нетерпінням чекати. Morgen bekommen werde — отримаю завтра.'],
+    ];
+  }) : pack.rows;
+  duelPacks.push({
+    id: 'pack-calendar-' + pack.r.toLowerCase(),
+    title: pack.r + ' ' + pack.name,
+    description: rows.length + ' Fragen · fehlende Präposition oder fehlendes Wort',
+    questions: rows.map(([de, uk, gap, options, explanation], index) => {
+      const at = de.indexOf(gap);
+      if (at < 0) throw new Error('Missing gap token in ' + pack.r + ' #' + (index + 1));
+      const shift = index % options.length;
+      const rotated = options.slice(shift).concat(options.slice(0, shift));
+      return {
+        prompt: de.slice(0, at) + '___' + de.slice(at + gap.length),
+        options: rotated,
+        correct: rotated.indexOf(gap),
+        full: de, uk, explanation,
+        source: pack.name
+      };
+    })
+  });
+});
