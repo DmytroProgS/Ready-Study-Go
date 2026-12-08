@@ -4,6 +4,16 @@ import { lesson2910Exercises } from '../data/selfStudy2910Data';
 import { lesson2910ExtraExercises } from '../data/selfStudy2910ExtraData';
 import { lesson2910ExtraExercisesMore } from '../data/selfStudy2910ExtraMore';
 
+const giftOptions = ['an', 'für', 'über', 'auf'];
+const giftRows = [
+  ['Ich freue mich über das Geschenk, das ich gestern bekommen habe.',
+    'Я радію подарунку, який отримав учора.', 'über', giftOptions,
+    'sich freuen über + Akkusativ — радіти отриманому. Gestern bekommen — отримав учора.'],
+  ['Ich freue mich auf das Geschenk, das ich morgen bekommen werde.',
+    'Я з нетерпінням чекаю на подарунок, який отримаю завтра.', 'auf', giftOptions,
+    'sich freuen auf + Akkusativ — з нетерпінням чекати. Morgen bekommen werde — отримаю завтра.'],
+];
+
 // 60 original sentences from lesson 29.10: presentation + reinforcement.
 // Three packs of 20. Question order is shuffled at the start of each new match.
 export const duelPacks = [
@@ -904,19 +914,13 @@ export const duelPacks = [
         "full": "Ich freue mich auf den Urlaub.",
         "source": "Презентація · Пара 4 · sich freuen auf / über"
       },
-      {
-        "prompt": "Ich freue mich ___ das Geschenk.",
-        "options": [
-          "für",
-          "auf",
-          "über",
-          "von"
-        ],
-        "correct": 2,
-        "explanation": "sich freuen über + Akkusativ — радість через отримане",
-        "full": "Ich freue mich über das Geschenk.",
-        "source": "Презентація · Пара 4 · sich freuen auf / über"
-      },
+      ...giftRows.map(([full, uk, gap, options, explanation]) => ({
+        prompt: full.replace(gap, '___'),
+        options,
+        correct: options.indexOf(gap),
+        full, uk, explanation,
+        source: 'Презентація · Пара 4 · sich freuen auf / über'
+      })),
       {
         "prompt": "Ich spreche ___ meiner Kollegin.",
         "options": [
@@ -1113,7 +1117,7 @@ export function questionsInOrder(pack, order) {
 
 const lessonCards = [...lesson2910Exercises, ...lesson2910ExtraExercises, ...lesson2910ExtraExercisesMore].flatMap(exercise => exercise.cards);
 const lessonTranslations = new Map(lessonCards.map(card => [card.de.split(' / ')[0], card.uk]));
-const slideTranslations = ["Курс складається з трьох частин.","Я наполягаю на поясненні.","Успіх залежить від підготовки.","Усе залежить від підготовки.","Я згадую нашу відпустку.","Це фото нагадує мені про нашу відпустку.","Я з нетерпінням чекаю на відпустку.","Я радію подарунку.","Я розмовляю зі своєю колегою.","Я говорю про свою роботу.","Вона страждає на хронічну хворобу.","Багато людей страждають від стресу.","Я думаю про свою сім’ю.","Я розмірковую про своє професійне майбутнє.","Я цікавлюся українською історією.","Я займаюся українською історією.","Вона піклується про своїх дітей.","Вона хвилюється за своїх дітей.","Я прошу вашої підтримки.","Я запитую про дату зустрічі."];
+const slideTranslations = ["Курс складається з трьох частин.","Я наполягаю на поясненні.","Успіх залежить від підготовки.","Усе залежить від підготовки.","Я згадую нашу відпустку.","Це фото нагадує мені про нашу відпустку.","Я з нетерпінням чекаю на відпустку.",...giftRows.map(row => row[1]),"Я розмовляю зі своєю колегою.","Я говорю про свою роботу.","Вона страждає на хронічну хворобу.","Багато людей страждають від стресу.","Я думаю про свою сім’ю.","Я розмірковую про своє професійне майбутнє.","Я цікавлюся українською історією.","Я займаюся українською історією.","Вона піклується про своїх дітей.","Вона хвилюється за своїх дітей.","Я прошу вашої підтримки.","Я запитую про дату зустрічі."];
 duelPacks.filter(pack => pack.id !== 'pack-halt-prepositions').forEach(pack => pack.questions.forEach((question, index) => {
   question.uk = pack.id === 'pack-4' ? slideTranslations[index] : lessonTranslations.get(question.full);
   if (question.full === 'Ich bestehe auf meiner Meinung.') question.uk = 'Я наполягаю на своїй думці.';
@@ -1251,15 +1255,7 @@ duelPacks.push({
 calendarPacks.forEach(pack => {
   const rows = pack.r === 'R007' ? pack.rows.flatMap(row => {
     if (row[0] !== 'Ich freue mich über das Geschenk.') return [row];
-    const options = ['an', 'für', 'über', 'auf'];
-    return [
-      ['Ich freue mich über das Geschenk, das ich gestern bekommen habe.',
-        'Я радію подарунку, який отримав учора.', 'über', options,
-        'sich freuen über + Akkusativ — радіти отриманому. Gestern bekommen — отримав учора.'],
-      ['Ich freue mich auf das Geschenk, das ich morgen bekommen werde.',
-        'Я з нетерпінням чекаю на подарунок, який отримаю завтра.', 'auf', options,
-        'sich freuen auf + Akkusativ — з нетерпінням чекати. Morgen bekommen werde — отримаю завтра.'],
-    ];
+    return giftRows;
   }) : pack.rows;
   duelPacks.push({
     id: 'pack-calendar-' + pack.r.toLowerCase(),
