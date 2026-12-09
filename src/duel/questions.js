@@ -1,3 +1,4 @@
+import { r009 } from './r009';
 import { haltPrepositionPhrases } from '../data/haltPrepositionPhrases';
 import { calendarPacks } from '../data/calendarPrepositionPacks';
 import { lesson2910Exercises } from '../data/selfStudy2910Data';
@@ -1276,3 +1277,4 @@ calendarPacks.forEach(pack => {
     })
   });
 });
+duelPacks.push(r009);
