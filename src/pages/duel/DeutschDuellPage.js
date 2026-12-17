@@ -36,6 +36,13 @@ export default function DeutschDuellPage() {
   const [name, setName] = useState('');
   const [joinCode, setJoinCode] = useState('');
   const [selectedPack, setSelectedPack] = useState('pack-1');
+  const [randomPackIds, setRandomPackIds] = useState(() => {
+    try {
+      const saved = JSON.parse(window.localStorage.getItem('deutschDuellRandomPacks'));
+      if (Array.isArray(saved)) return duelPacks.filter(p => saved.includes(p.id)).map(p => p.id);
+    } catch { /* Browser storage is optional. */ }
+    return duelPacks.map(p => p.id);
+  });
   const [code, setCode] = useState(() => {
     try { return window.sessionStorage.getItem('deutschDuellRoom') || ''; } catch { return ''; }
   });
@@ -49,6 +56,11 @@ export default function DeutschDuellPage() {
   const soloActive = Boolean(solo);
 
   useEffect(() => onAuthStateChanged(auth, setUser), []);
+  useEffect(() => {
+    try {
+      window.localStorage.setItem('deutschDuellRandomPacks', JSON.stringify(randomPackIds));
+    } catch { /* Browser storage is optional. */ }
+  }, [randomPackIds]);
   useEffect(() => {
     try {
       if (code) window.sessionStorage.setItem('deutschDuellRoom', code);
@@ -89,8 +101,15 @@ export default function DeutschDuellPage() {
   const question = room && room.status === 'playing' ? duelQuestions[room.index] : null;
   const score = room && room.status === 'finished' ? scores(room, duelQuestions) : null;
   const soloQuestion = solo && !solo.finished ? duelQuestions[solo.index] : null;
-  const choosePack = () => selectedPack === 'random' ? duelPacks[Math.floor(Math.random() * duelPacks.length)].id : selectedPack;
+  const noRandomPacks = selectedPack === 'random' && randomPackIds.length === 0;
+  const toggleRandomPack = id => setRandomPackIds(previous =>
+    previous.includes(id) ? previous.filter(packId => packId !== id) : [...previous, id]);
+  const choosePack = () => {
+    if (selectedPack !== 'random') return selectedPack;
+    return randomPackIds[Math.floor(Math.random() * randomPackIds.length)];
+  };
   const startSolo = (packId = choosePack()) => {
+    if (!packId) return;
     setSolo({ packId, questionOrder: shuffledQuestionOrder(getDuelPack(packId).questions.length), index: 0, answers: [], finished: false });
     setCode('');
     setRoom(null);
@@ -166,8 +185,28 @@ export default function DeutschDuellPage() {
           <option value="random">🎲 Zufälliges Set</option>
         </select>
       </label>
-      <button disabled={busy} onClick={() => act(async () => { setCode(await createRoom(user, displayName(), choosePack())); })}>Raum erstellen</button>
-      <button type="button" className="duel-solo-button" disabled={busy} onClick={() => startSolo()}>Allein spielen 😢</button>
+      {selectedPack === 'random' && <fieldset className="duel-random-packs" disabled={busy}>
+        <legend>Sets für die Zufallsauswahl</legend>
+        <div className="duel-random-toolbar">
+          <span aria-live="polite">{randomPackIds.length} von {duelPacks.length} ausgewählt</span>
+          <div className="duel-random-actions">
+            <button type="button" onClick={() => setRandomPackIds(duelPacks.map(p => p.id))}>Alle auswählen</button>
+            <button type="button" onClick={() => setRandomPackIds([])}>Alle abwählen</button>
+          </div>
+        </div>
+        <div className="duel-random-list">
+          {duelPacks.map(p => <label key={p.id} className="duel-random-option">
+            <input type="checkbox" checked={randomPackIds.includes(p.id)} onChange={() => toggleRandomPack(p.id)} />
+            <span>{p.title} · {p.questions.length} Fragen</span>
+          </label>)}
+        </div>
+        {noRandomPacks && <p className="duel-random-hint" role="status">Bitte wähle mindestens ein Set aus.</p>}
+      </fieldset>}
+      <button disabled={busy || noRandomPacks} onClick={() => act(async () => {
+        const packId = choosePack();
+        if (packId) setCode(await createRoom(user, displayName(), packId));
+      })}>Raum erstellen</button>
+      <button type="button" className="duel-solo-button" disabled={busy || noRandomPacks} onClick={() => startSolo()}>Allein spielen 😢</button>
       <div className="duel-divider">oder beitreten</div>
       <div aria-live="polite">
         {invitations.map(({ code: roomCode }) => <div className="duel-invitation" key={roomCode}>

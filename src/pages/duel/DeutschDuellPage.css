@@ -87,3 +87,53 @@
   display: block;
   margin-bottom: 4px;
 }
+
+/* Random mode: choose which question sets may be drawn. */
+.duel-random-packs {
+  min-width: 0;
+  margin: 0 0 16px;
+  padding: 12px;
+  border: 1px solid #d9e3f2;
+  border-radius: 12px;
+}
+.duel-random-packs legend { font-weight: 700; padding: 0 6px; }
+.duel-random-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-size: 13px;
+}
+.duel-random-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.duel-panel .duel-random-actions button {
+  background: #eef3ff;
+  color: #193c79;
+  padding: 8px 10px;
+  font-size: 13px;
+  min-height: 36px;
+}
+.duel-random-list { max-height: 260px; overflow-y: auto; }
+.duel-panel label.duel-random-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 8px 4px;
+  border-bottom: 1px solid #eef3ff;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.duel-panel .duel-random-option input[type="checkbox"] {
+  flex: 0 0 20px;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  padding: 0;
+  accent-color: #375cc5;
+}
+.duel-random-hint { color: #a32222; margin: 8px 0 0; font-size: 14px; }
