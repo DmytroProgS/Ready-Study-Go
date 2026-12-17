@@ -137,3 +137,98 @@
   accent-color: #375cc5;
 }
 .duel-random-hint { color: #a32222; margin: 8px 0 0; font-size: 14px; }
+
+/* Desktop gameplay: keep answers, feedback and continuation in one viewport. */
+@media (min-width: 561px) {
+  .duel-page.duel-playing {
+    margin: 0 auto;
+    padding: 6px 16px 10px;
+  }
+  .duel-playing > .page-navigation {
+    padding: 4px 12px;
+  }
+  .duel-playing > .page-navigation > :is(a, button) {
+    min-height: 34px;
+    padding: 4px 12px;
+  }
+  .duel-playing > h1 {
+    font-size: 24px;
+    line-height: 1.25;
+    margin: 8px 0;
+  }
+  .duel-playing > .duel-intro,
+  .duel-playing > .duel-back-button {
+    display: none;
+  }
+  .duel-playing .duel-panel {
+    margin: 8px auto;
+    padding: 14px 20px;
+  }
+  .duel-playing .duel-panel p {
+    margin: 6px 0;
+  }
+  .duel-playing .duel-pack-name {
+    font-size: 15px;
+    line-height: 1.35;
+  }
+  .duel-playing .duel-progress {
+    margin: 6px 0;
+    line-height: 1.35;
+  }
+  .duel-playing .duel-panel h2 {
+    margin: 8px 0;
+    font-size: 23px;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+  }
+  .duel-playing .duel-options {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin: 10px 0;
+  }
+  .duel-playing .duel-options button {
+    min-height: 48px;
+    padding: 8px 14px;
+    overflow-wrap: anywhere;
+  }
+  .duel-playing .duel-panel .duel-translation {
+    margin: 8px auto;
+    font-size: 16px;
+    line-height: 1.4;
+  }
+  .duel-playing .duel-panel .duel-explanation {
+    margin: 8px 0;
+    padding: 10px 14px;
+    line-height: 1.4;
+  }
+  .duel-playing .duel-room-code {
+    justify-content: center;
+    gap: 8px;
+  }
+  .duel-playing .duel-room-code strong { font-size: 19px; }
+  .duel-playing .duel-room-code button { padding: 5px 8px; }
+  .duel-playing .duel-players {
+    justify-content: center;
+    gap: 8px;
+    margin: 6px 0;
+  }
+  .duel-playing .duel-players span { padding: 5px 10px; }
+  /* For unusually long feedback or short windows, keep the next action accessible. */
+  .duel-playing .duel-panel .duel-next {
+    position: sticky;
+    bottom: 8px;
+    z-index: 10;
+    display: block;
+    margin: 10px auto 0;
+    min-height: 44px;
+    box-shadow: 0 2px 8px #18376e33;
+  }
+}
+
+@media (min-width: 561px) and (max-height: 650px) {
+  .duel-playing > h1 { display: none; }
+  .duel-playing .duel-panel { margin: 4px auto; padding: 10px 16px; }
+  .duel-playing .duel-panel h2 { font-size: 21px; margin: 6px 0; }
+  .duel-playing .duel-options { margin: 6px 0; }
+  .duel-playing .duel-panel .duel-explanation { padding: 6px 10px; }
+}
