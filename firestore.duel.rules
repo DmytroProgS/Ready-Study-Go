@@ -40,8 +40,10 @@ service cloud.firestore {
       }
       function questionCount() {
         return resource.data.packId == 'pack-halt-prepositions' ? 17
+          : resource.data.packId == 'pack-4' ? 10
           : resource.data.packId == 'pack-halten-von-fuer' ? 10
-          : resource.data.packId in ['pack-calendar-r007', 'pack-calendar-r008'] ? 13
+          : resource.data.packId == 'pack-calendar-r007' ? 14
+          : resource.data.packId == 'pack-calendar-r008' ? 13
           : 20;
       }
       function validQuestionOrder() {
@@ -53,7 +55,9 @@ service cloud.firestore {
               ? [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
               : questionCount() == 13
                 ? [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
-                : questionCount() == 17
+                : questionCount() == 14
+                  ? [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]
+                  : questionCount() == 17
                   ? [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
                   : [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
           );
@@ -124,7 +128,8 @@ service cloud.firestore {
           'pack-halt-prepositions',
           'pack-halten-von-fuer',
           'pack-calendar-r007',
-          'pack-calendar-r008'
+          'pack-calendar-r008',
+          'pack-r009'
         ]
         && request.resource.data.host == uid()
         && request.resource.data.players.keys().hasOnly([uid()])
