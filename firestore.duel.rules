@@ -40,6 +40,7 @@ service cloud.firestore {
       }
       function questionCount() {
         return resource.data.packId == 'pack-halt-prepositions' ? 17
+          : resource.data.packId == 'pack-4' ? 10
           : resource.data.packId == 'pack-halten-von-fuer' ? 10
           : resource.data.packId in ['pack-calendar-r007', 'pack-calendar-r008'] ? 13
           : 20;
@@ -124,7 +125,8 @@ service cloud.firestore {
           'pack-halt-prepositions',
           'pack-halten-von-fuer',
           'pack-calendar-r007',
-          'pack-calendar-r008'
+          'pack-calendar-r008',
+          'pack-r009'
         ]
         && request.resource.data.host == uid()
         && request.resource.data.players.keys().hasOnly([uid()])
