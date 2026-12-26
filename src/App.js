@@ -60,6 +60,7 @@ import WechselpraepositionenExercisePage from './pages/WechselpraepositionenExer
 import VerbPraepExercisePage from './pages/VerbPraepExercisePage';
 import GenitivExercisePage from './pages/GenitivExercisePage';
 import MeinDeutschMindMapPage from './pages/MeinDeutschMindMapPage';
+import GymnastikPage from './pages/tools/GymnastikPage';
 import { RouteNavigation } from './components/PageNavigation';
 import './App.css';
 
@@ -99,6 +100,7 @@ function App() {
           <Route path="/dialogue" element={<DialoguePage />} />
           <Route path="/trainer-voice" element={<VoiceTrainerPage />} />
           <Route path="/self-study" element={<SelfStudyPage />} />
+          <Route path="/tools/gymnastik" element={<GymnastikPage />} />
           <Route path="/self-study/05-10" element={<SelfStudy0510Page />} />
           <Route path="/self-study/29-10" element={<SelfStudy2910Page />} />
           <Route path="/b2" element={<B2Page />} />
