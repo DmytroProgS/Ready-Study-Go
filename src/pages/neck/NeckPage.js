@@ -1,12 +1,13 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
-  buildPlan, clampRest, clampRounds, clampSeconds, DEFAULT_SETTINGS,
-  NECK_EXERCISES, NECK_VIDEO_ID, normalizeSettings,
+  buildPlan, clampReps, clampRest, clampSeconds, DEFAULT_SETTINGS,
+  findExercise, NECK_VIDEO_ID, normalizeSettings,
 } from '../../data/neckExercises';
 import NeckFigure from './NeckFigure';
 import './NeckPage.css';
 
-const STORAGE_KEY = 'neck-gymnastics-v1';
+const videoUrl = (seconds = 0) => `https://www.youtube.com/watch?v=${NECK_VIDEO_ID}${seconds ? `&t=${seconds}s` : ''}`;
+const STORAGE_KEY = 'neck-gymnastics-v2';
 
 function loadSettings() {
   try {
@@ -157,8 +158,11 @@ function NeckPage() {
 
   const index = Math.max(0, plan.findIndex((step) => elapsed < step.end));
   const step = plan[index];
-  const jump = (target) => {
-    if (!plan[target]) return;
+  // Кнопки ⏮ ⏭ ведуть до початку вправи. На її початку ⏮ відкриває попередню.
+  const exerciseStart = (exercise) => plan.findIndex((item) => item.exercise === exercise);
+  const jump = (exercise) => {
+    const target = exerciseStart(exercise);
+    if (target < 0) return;
     lastStep.current = target;
     startedAt.current = performance.now() - plan[target].start;
     setElapsed(plan[target].start);
@@ -178,13 +182,13 @@ function NeckPage() {
     change({ items });
   };
 
-  const next = active && step.pose === 'center' ? plan[index + 1] : null;
   const pose = active ? step.pose : 'center';
+  const exerciseCount = plan.length ? plan[plan.length - 1].exercise + 1 : 0;
   let title = 'Почнемо?';
-  let hint = plan.length ? `Тривалість: ${formatTime(total)}` : 'Увімкни хоча б одну вправу в списку нижче.';
+  let hint = plan.length ? `Вправ: ${exerciseCount}, разом ${formatTime(total)}` : 'Увімкни хоча б одну вправу в списку нижче.';
   if (active) {
-    title = step.name;
-    hint = next ? `Далі: ${next.name}` : step.hint;
+    title = step.title;
+    hint = step.type === 'rest' ? `Далі: ${plan[index + 1].title}` : step.hint;
   } else if (status === 'done') {
     title = 'Готово! 👏';
     hint = 'Усі вправи виконано.';
@@ -196,6 +200,7 @@ function NeckPage() {
 
       <section className="neck-card neck-player">
         <NeckFigure pose={pose} label={title} />
+        {active && <p className="neck-exercise">Вправа {step.exercise + 1} з {exerciseCount}: {step.name}</p>}
         <h2 aria-live="polite">{title}</h2>
         <p className="neck-hint">{hint}</p>
         {active && (
@@ -204,7 +209,7 @@ function NeckPage() {
             <progress max={total} value={elapsed} aria-label="Загальний прогрес" />
             <p className="neck-meta">
               Залишилося {formatTime(total - elapsed)}
-              {settings.rounds > 1 && step.round && ` · Коло ${step.round} з ${settings.rounds}`}
+              {step.rep > 0 && ` · Повтор ${step.rep}`}
             </p>
           </>
         )}
@@ -216,11 +221,11 @@ function NeckPage() {
           )}
           {active && (
             <>
-              <button type="button" aria-label="Попередня поза" disabled={index === 0} onClick={() => jump(index - 1)}>⏮</button>
+              <button type="button" aria-label="Попередня вправа" disabled={index === 0} onClick={() => jump(step.type === 'prepare' ? step.exercise - 1 : step.exercise)}>⏮</button>
               {status === 'running'
                 ? <button type="button" className="neck-main" onClick={() => setStatus('paused')}>⏸ Пауза</button>
                 : <button type="button" className="neck-main" onClick={() => run(elapsed)}>▶ Далі</button>}
-              <button type="button" aria-label="Наступна поза" disabled={index === plan.length - 1} onClick={() => jump(index + 1)}>⏭</button>
+              <button type="button" aria-label="Наступна вправа" disabled={step.exercise === exerciseCount - 1} onClick={() => jump(step.exercise + 1)}>⏭</button>
               <button type="button" onClick={reset}>⏹ Стоп</button>
             </>
           )}
@@ -234,37 +239,47 @@ function NeckPage() {
         </div>
       </section>
 
-      <p className="neck-warning">Рухайся повільно й без болю. Якщо з’явився біль, запаморочення чи оніміння, зупинись.</p>
+      <p className="neck-warning">Рухайся повільно й без болю. Якщо з’явився біль, запаморочення чи оніміння, зупинись. Після травми, при гострому болю або хворобах шиї спершу порадься з лікарем.</p>
 
       <fieldset className="neck-card neck-settings" disabled={active}>
         <h2>Вправи</h2>
-        <p className="neck-hint">{active ? 'Щоб змінити список, натисни «Стоп».' : 'Зміни порядок, секунди або вимкни зайве. Усе збережеться.'}</p>
+        <p className="neck-hint">{active ? 'Щоб змінити список, натисни «Стоп».' : 'Зміни порядок, секунди й повтори або вимкни зайве. Усе збережеться.'}</p>
+        <div className="neck-controls neck-presets">
+          <button type="button" onClick={() => change({ items: settings.items.map((item) => ({ ...item, reps: 1 })) })}>Коротко: по 1 повтору</button>
+          <button type="button" onClick={() => change({ items: DEFAULT_SETTINGS.items, rest: DEFAULT_SETTINGS.rest })}>Повний комплекс</button>
+        </div>
         <ol>
           {settings.items.map((item, i) => {
-            const { name } = NECK_EXERCISES.find(({ id }) => id === item.id);
+            const { name, videoAt } = findExercise(item.id);
             return (
               <li key={item.id} className={item.enabled ? '' : 'is-off'}>
-                <label>
-                  <input type="checkbox" checked={item.enabled} onChange={(event) => changeItem(item.id, { enabled: event.target.checked })} />
-                  <span>{name}</span>
-                </label>
-                <NumberField value={item.seconds} clamp={clampSeconds} label={`${name}, секунд`} onCommit={(seconds) => changeItem(item.id, { seconds })} />
-                <span>с</span>
-                <button type="button" aria-label={`${name}: вище`} disabled={i === 0} onClick={() => move(i, i - 1)}>↑</button>
-                <button type="button" aria-label={`${name}: нижче`} disabled={i === settings.items.length - 1} onClick={() => move(i, i + 1)}>↓</button>
+                <div className="neck-row">
+                  <label>
+                    <input type="checkbox" checked={item.enabled} onChange={(event) => changeItem(item.id, { enabled: event.target.checked })} />
+                    <span>{name}</span>
+                  </label>
+                  <button type="button" aria-label={`${name}: вище`} disabled={i === 0} onClick={() => move(i, i - 1)}>↑</button>
+                  <button type="button" aria-label={`${name}: нижче`} disabled={i === settings.items.length - 1} onClick={() => move(i, i + 1)}>↓</button>
+                </div>
+                <div className="neck-row">
+                  <NumberField value={item.seconds} clamp={clampSeconds} label={`${name}, секунд`} onCommit={(seconds) => changeItem(item.id, { seconds })} />
+                  <span>с ×</span>
+                  <NumberField value={item.reps} clamp={clampReps} label={`${name}, повторів`} onCommit={(reps) => changeItem(item.id, { reps })} />
+                  <span>повт.</span>
+                  <a href={videoUrl(videoAt)} target="_blank" rel="noopener noreferrer" aria-label={`${name}: дивитися у відео`}>▶ {formatTime(videoAt * 1000)}</a>
+                </div>
               </li>
             );
           })}
         </ol>
         <div className="neck-options">
-          <label>Пауза між вправами, с <NumberField value={settings.rest} clamp={clampRest} label="Пауза між вправами, секунд" onCommit={(rest) => change({ rest })} /></label>
-          <label>Кількість кіл <NumberField value={settings.rounds} clamp={clampRounds} label="Кількість кіл" onCommit={(rounds) => change({ rounds })} /></label>
-          <button type="button" onClick={() => change(DEFAULT_SETTINGS)}>Повернути початкові</button>
+          <label>Пауза між позами, с <NumberField value={settings.rest} clamp={clampRest} label="Пауза між позами, секунд" onCommit={(rest) => change({ rest })} /></label>
         </div>
       </fieldset>
 
       <section className="neck-card">
         <h2>Відео</h2>
+        <p className="neck-hint">Вправи за гімнастикою доктора Шишоніна. Додаткову розтяжку дивись у відео <a href={videoUrl(1102)} target="_blank" rel="noopener noreferrer">з 18:22</a>.</p>
         {showVideo ? (
           <iframe
             className="neck-video"
@@ -277,7 +292,7 @@ function NeckPage() {
         ) : (
           <button type="button" onClick={() => setShowVideo(true)}>▶ Показати відео тут</button>
         )}
-        <p><a href={`https://www.youtube.com/watch?v=${NECK_VIDEO_ID}`} target="_blank" rel="noopener noreferrer">Відкрити на YouTube</a></p>
+        <p><a href={videoUrl()} target="_blank" rel="noopener noreferrer">Відкрити на YouTube</a></p>
       </section>
     </div>
   );
