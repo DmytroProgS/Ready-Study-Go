@@ -24,6 +24,7 @@ function parentPage(path) {
   if (path === '/word-trainer' || path.startsWith('/grammar/praep/')) return '/grammar';
   if (/^\/homework\/set\/2\/(exercises|words)$/.test(path)) return '/homework/set/2';
   if (path.startsWith('/homework/set/')) return '/homework';
+  if (path.startsWith('/tools/gymnastik/')) return '/tools/gymnastik';
   if (/^\/(b2|c1|homework|self-study|word-trainer)\//.test(path)) {
     return path.slice(0, path.lastIndexOf('/'));
   }
