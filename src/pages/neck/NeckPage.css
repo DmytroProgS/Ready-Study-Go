@@ -1,0 +1,97 @@
+.neck-page {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 20px 14px 40px;
+  color: #22364d;
+}
+
+.neck-page h1 { margin: 0 0 16px; font-size: 1.7rem; }
+.neck-page h2 { margin: 0 0 6px; font-size: 1.3rem; }
+
+.neck-card {
+  box-sizing: border-box;
+  min-width: 0;
+  margin: 0 0 16px;
+  padding: 18px 16px;
+  border: 0;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 2px 10px rgba(30, 60, 90, 0.14);
+}
+
+.neck-page button {
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid #b4c8e8;
+  border-radius: 10px;
+  background: #f2f6ff;
+  color: #193c79;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.neck-page button:disabled { opacity: 0.45; cursor: not-allowed; }
+.neck-page :is(button, input, a):focus-visible { outline: 3px solid #375cc5; outline-offset: 2px; }
+.neck-page button.neck-main { background: #1f7a5c; border-color: #1f7a5c; color: #fff; }
+
+.neck-hint, .neck-meta { margin: 0 0 10px; color: #52657a; }
+.neck-player .neck-hint { min-height: 2.6em; }
+.neck-count { font-size: 4rem; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
+.neck-player progress { width: 100%; height: 10px; margin: 12px 0 6px; accent-color: #1f7a5c; }
+
+.neck-controls, .neck-sound {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.neck-sound { gap: 14px; margin-top: 14px; }
+.neck-page input[type='checkbox'] { width: 20px; height: 20px; margin: 0 8px 0 0; vertical-align: middle; accent-color: #1f7a5c; }
+.neck-warning { margin: 0 0 16px; padding: 10px 14px; border-radius: 12px; background: #fff4e0; color: #6b4300; font-size: 0.95rem; }
+
+.neck-settings ol { margin: 0; padding: 0; list-style: none; }
+.neck-settings li { display: flex; align-items: center; gap: 6px; padding: 6px 0; border-top: 1px solid #e4ebf4; }
+.neck-settings li > label { display: flex; flex: 1; align-items: center; min-width: 0; min-height: 44px; text-align: left; }
+.neck-settings li.is-off label span { color: #6b7785; text-decoration: line-through; }
+.neck-settings li button { min-width: 40px; padding: 8px; }
+.neck-page input[type='number'] { box-sizing: border-box; width: 60px; min-height: 40px; padding: 4px; border: 1px solid #8da5c4; border-radius: 8px; font: inherit; text-align: center; }
+.neck-options { display: flex; flex-direction: column; align-items: center; gap: 10px; padding-top: 14px; border-top: 1px solid #e4ebf4; }
+.neck-video { width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 12px; }
+
+/* Фігура */
+.neck-figure { display: block; width: min(100%, 270px); margin: 0 auto 10px; border-radius: 16px; background: #e8f3f8; }
+.neck-view { opacity: 0; transition: opacity 0.25s; }
+.neck-view.is-visible { opacity: 1; }
+.neck-skin { fill: #f2c9a5; stroke: #d79f74; stroke-width: 1.5; }
+.neck-hair { fill: #5a4033; }
+.neck-shirt { fill: #3a86a8; }
+.neck-face circle, .neck-eye { fill: #2c3440; }
+.neck-line { fill: none; stroke: #9c5a3c; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.neck-head, .neck-head-side, .neck-face, .neck-ear, .neck-shoulders, .neck-side-neck { transition: transform 0.9s ease-in-out; }
+.neck-head { transform-origin: 120px 160px; }
+.neck-head-side { transform-origin: 104px 140px; }
+.neck-side-neck { transform-origin: 110px 180px; }
+
+.pose-tilt-right .neck-head { transform: rotate(24deg); }
+.pose-tilt-left .neck-head { transform: rotate(-24deg); }
+.pose-turn-right .neck-face { transform: translateX(16px); }
+.pose-turn-left .neck-face { transform: translateX(-16px); }
+.pose-turn-right .neck-ear--left { transform: translateX(18px); }
+.pose-turn-right .neck-ear--right { transform: translateX(-14px); }
+.pose-turn-left .neck-ear--right { transform: translateX(-18px); }
+.pose-turn-left .neck-ear--left { transform: translateX(14px); }
+.pose-shoulders .neck-shoulders { transform: translateY(-24px); }
+.pose-down .neck-head-side { transform: rotate(32deg); }
+.pose-up .neck-head-side { transform: rotate(-18deg); }
+.pose-tuck .neck-head-side { transform: translateX(-14px); }
+.pose-tuck .neck-side-neck { transform: skewX(6deg); }
+
+.neck-arrow { fill: none; stroke: #e0632f; stroke-width: 6; stroke-linecap: round; animation: neck-pulse 1.2s ease-in-out infinite alternate; }
+@keyframes neck-pulse { from { opacity: 0.35; } to { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .neck-figure * { transition: none !important; animation: none !important; }
+}
