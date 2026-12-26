@@ -40,7 +40,7 @@ export const extendedPrepositionDeck = {
       'Він страждає на погану пам’ять.',
       'Er leidet an einem schlechten Gedächtnis.',
       'Він страждає на погану пам’ять, проте він добре виконує свою роботу.',
-      'Er leidet an einem schlechten Gedächtnis, obwohl er an einem schlechten Gedächtnis leidet.'
+      'Er leidet an einem schlechten Gedächtnis, trotzdem macht er seine Arbeit gut.'
     ],
     [
       'Я вважаю цю тему неприємною / незручною.',
