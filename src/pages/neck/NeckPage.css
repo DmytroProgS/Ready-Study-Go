@@ -76,10 +76,11 @@
 .neck-arm { fill: none; stroke: #2f7291; stroke-width: 24; stroke-linecap: round; stroke-linejoin: round; }
 .neck-face circle, .neck-eye { fill: #2c3440; }
 .neck-line { fill: none; stroke: #9c5a3c; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
-.neck-head, .neck-head-side, .neck-face, .neck-ear, .neck-side-neck { transition: transform 0.9s ease-in-out; }
+.neck-head, .neck-head-side, .neck-side-neck { transition: transform 0.9s ease-in-out, opacity 0.35s; }
 .neck-head { transform-origin: 120px 160px; }
 .neck-head-side { transform-origin: 104px 140px; }
 .neck-side-neck { transform-origin: 110px 180px; }
+.neck-head.is-hidden { opacity: 0; }
 
 .pose-tilt-right .neck-head { transform: rotate(24deg); }
 .pose-tilt-left .neck-head { transform: rotate(-24deg); }
@@ -88,19 +89,18 @@
 .pose-goose .neck-head-side { transform: translate(20px, 6px); }
 .pose-goose .neck-side-neck { transform: skewX(-14deg); }
 
-/* Поворот: обличчя зсувається, дальнє вухо ховається */
-:is(.pose-goose-right, .pose-sky-right, .pose-frame-right, .pose-fakir-right) .neck-face { transform: translateX(16px); }
-:is(.pose-goose-left, .pose-sky-left, .pose-frame-left, .pose-fakir-left) .neck-face { transform: translateX(-16px); }
-:is(.pose-goose-right, .pose-sky-right, .pose-frame-right, .pose-fakir-right) .neck-ear--left { transform: translateX(18px); }
-:is(.pose-goose-right, .pose-sky-right, .pose-frame-right, .pose-fakir-right) .neck-ear--right { transform: translateX(-14px); }
-:is(.pose-goose-left, .pose-sky-left, .pose-frame-left, .pose-fakir-left) .neck-ear--right { transform: translateX(-18px); }
-:is(.pose-goose-left, .pose-sky-left, .pose-frame-left, .pose-fakir-left) .neck-ear--left { transform: translateX(14px); }
-.pose-goose-right .neck-head { transform: translateY(8px) rotate(12deg); }
-.pose-goose-left .neck-head { transform: translateY(8px) rotate(-12deg); }
-.pose-goose-right .neck-face { transform: translate(16px, 10px); }
-.pose-goose-left .neck-face { transform: translate(-16px, 10px); }
-.pose-sky-right .neck-face { transform: translate(16px, -13px); }
-.pose-sky-left .neck-face { transform: translate(-16px, -13px); }
+/* Поворот голови: тулуб анфас, голова в профіль */
+.neck-turn { opacity: 0; transition: opacity 0.35s; }
+.neck-turn.is-visible { opacity: 1; }
+.neck-turn-head { transform-box: fill-box; transform-origin: 40% 95%; transition: transform 0.9s ease-in-out; }
+:is(.pose-sky-right, .pose-sky-left) .neck-turn-head { transform: rotate(-18deg); }
+:is(.pose-goose-right, .pose-goose-left) .neck-turn-head { transform: rotate(22deg); }
+
+/* Легке дихання */
+.neck-breath-up { animation: neck-breath-up 4s ease-in-out infinite alternate; }
+.neck-breath-chest { transform-box: fill-box; transform-origin: 50% 100%; animation: neck-breath-chest 4s ease-in-out infinite alternate; }
+@keyframes neck-breath-up { from { transform: translateY(0); } to { transform: translateY(-2.5px); } }
+@keyframes neck-breath-chest { from { transform: scaleY(1); } to { transform: scaleY(1.025); } }
 
 .neck-arrow { fill: none; stroke: #e0632f; stroke-width: 6; stroke-linecap: round; animation: neck-pulse 1.2s ease-in-out infinite alternate; }
 @keyframes neck-pulse { from { opacity: 0.35; } to { opacity: 1; } }
