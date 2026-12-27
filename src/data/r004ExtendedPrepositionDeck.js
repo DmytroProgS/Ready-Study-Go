@@ -115,9 +115,9 @@ export const r004ExtendedPrepositionDeck = {
       "Ich spreche mit meiner Kollegin. Dadurch weiß ich auch genau, welche Arbeiten ich ihr sinnvoll übertragen kann."
     ],
     [
-      "Я радію подарунку, який отримав учора.",
+      "Я радію подарунку, який отримала учора.",
       "Ich freue mich über das Geschenk, das ich gestern bekommen habe.",
-      "Я радію подарунку, який отримав учора. Це було зовсім несподівано.",
+      "Я радію подарунку, який отримала учора. Це було зовсім несподівано.",
       "Ich freue mich über das Geschenk, das ich gestern bekommen habe. Das war völlig unerwartet."
     ],
     [
