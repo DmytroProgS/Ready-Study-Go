@@ -9,20 +9,20 @@ export const r003ExtendedPrepositionDeck = {
     [
       "Це залежить від багатьох факторів.",
       "Das kommt auf viele Faktoren an. / Das hängt von vielen Faktoren ab.",
-      "Це залежить від багатьох факторів, зокрема від того, де ти хочеш арендувати квартиру.",
+      "Це залежить від багатьох факторів, наприклад, від того, де ти хочеш винаймати квартиру.",
       "Das kommt auf viele Faktoren an, zum Beispiel darauf, wo du eine Wohnung mieten möchtest."
     ],
     [
       "Він розмовляє зі своїм батьком про спорт.",
       "Er spricht mit seinem Vater über Sport.",
       "Він розмовляє з батьком про спорт, тому часто можна побачити, як вони сперечаються.",
-      "Er spricht mit seinem Vater über Sport, deshalb kann man oft sehen, wie sie heftig debattieren/diskutieren."
+      "Er spricht mit seinem Vater über Sport, deshalb kann man oft sehen, wie sie debattieren/diskutieren."
     ],
     [
       "Я згадую подорож.",
       "Ich erinnere mich an die Reise.",
       "Я пам'ятаю подорож, під час якої отримав багато нового досвіду.",
-      "Ich erinnere mich an die Reise, bei der ich viele neue Erfahrungen gesammelt habe."
+      "Ich erinnere mich an die Reise, bei der ich viele neue Erfahrungen gesammelt habe. / Ich erinnere mich an die Reise, während deren ich viele neue Erfahrungen gesammelt habe."
     ],
     [
       "Наше сьогоднішнє заняття складається з чотирьох частин.",
@@ -62,7 +62,7 @@ export const r003ExtendedPrepositionDeck = {
     ],
     [
       "Я розмірковую над ситуацією.",
-      "Ich denke über die Situation nach.",
+      "Ich denke über die Situation nach. / Ich mache mir Gedanken über die Situation.",
       "Я розмірковую над ситуацією, перш ніж ухвалити остаточне рішення.",
       "Ich denke über die Situation nach, bevor ich eine endgültige Entscheidung treffe."
     ],
@@ -93,7 +93,7 @@ export const r003ExtendedPrepositionDeck = {
     [
       "Я займався цією проблемою.",
       "Ich habe mich mit diesem Problem beschäftigt.",
-      "Я займався цією проблемою після того, як кілька клієнтів на неї поскаржилися.",
+      "Я розібрався з цією проблемою після скарг кількох клієнтів.",
       "Ich habe mich mit diesem Problem beschäftigt, nachdem sich mehrere Kunden darüber beschwert hatten."
     ],
     [

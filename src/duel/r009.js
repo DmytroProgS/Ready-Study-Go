@@ -1,7 +1,7 @@
 const streitenHint = 'Запам’ятай: mit — людина, über — тема суперечки, um — предмет боротьби або суперечки.';
 
 const rows = [
-  ['Anastassia bereitet sich ___ die Prüfung vor.', 'Анастасія готується до іспиту.', 'auf', 'sich vorbereiten auf + Akkusativ'],
+  ['Anastasiia bereitet sich ___ die Prüfung vor.', 'Анастасія готується до іспиту.', 'auf', 'sich vorbereiten auf + Akkusativ'],
   ['Warum antwortest du nicht ___ meinen Anruf?', 'Чому ти не відповідаєш на мій дзвінок?', 'auf', 'antworten auf + Akkusativ'],
   ['Ich bewerbe mich ___ einer großen deutschen Firma.', 'Я подаю заявку на роботу в велику німецьку компанію.', 'bei', 'sich bewerben bei + Dativ'],
   ['Sie bewirbt sich ___ ein Stipendium in Würzburg.', 'Вона подає заявку на стипендію у Вюрцбурзі.', 'um', 'sich bewerben um + Akkusativ'],
